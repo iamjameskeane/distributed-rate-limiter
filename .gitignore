@@ -1,0 +1,17 @@
+# Documentation
+docs/
+
+# Binaries
+bin/
+/bouncer
+/bouncer-basic
+/bouncer-sharded
+
+# Go dependencies
+vendor/
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store

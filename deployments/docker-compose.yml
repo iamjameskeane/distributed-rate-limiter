@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # The Load Balancer
+  gateway:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - bouncer
+
+  # The Go Bouncers (Scale these!)
+  bouncer:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      - REDIS_SHARDS=redis-shard-0:6379,redis-shard-1:6379,redis-shard-2:6379
+    depends_on:
+      - redis-shard-0
+      - redis-shard-1
+      - redis-shard-2
+
+  # The Redis Fleet
+  redis-shard-0:
+    image: redis:alpine
+    command: ["redis-server", "--port", "6379"]
+
+  redis-shard-1:
+    image: redis:alpine
+    command: ["redis-server", "--port", "6379"]
+
+  redis-shard-2:
+    image: redis:alpine
+    command: ["redis-server", "--port", "6379"]
